@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine 💕</title>
+    <style>
+        /* Import playful, rounded font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #FFB6C1, #FFC0CB, #FFE4E1, #FFF0F5);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Floating hearts animation container */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* Individual floating heart */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 30px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main card container with glassmorphism */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Headline styling */
+        h1 {
+            font-size: 3rem;
+            color: #FF69B4;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+        
+        /* Message text */
+        .message {
+            font-size: 1.2rem;
+            color: #8B4789;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        /* Question text */
+        .question {
+            font-size: 1.5rem;
+            color: #C71585;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        /* Buttons container */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+        
+        /* Base button styling */
+        button {
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* YES button styling */
+        #yesBtn {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            position: relative;
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.6);
+        }
+        
+        #yesBtn:active {
+            transform: scale(1.05);
+        }
+        
+        /* NO button styling - this one moves away! */
+        #noBtn {
+            background: linear-gradient(135deg, #DDA0DD, #DA70D6);
+            color: white;
+            position: fixed;
+            transition: all 0.2s ease;
+            touch-action: none; /* Prevent default touch behaviors */
+        }
+        
+        /* Success/celebration screen */
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #FF69B4, #FF1493, #C71585);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success-screen.active {
+            display: flex;
+        }
+        
+        .success-content {
+            text-align: center;
+            color: white;
+            animation: bounceIn 0.8s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-content h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .success-content p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #FFE4E1;
+        }
+        
+        .success-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .success-heart {
+            position: absolute;
+            font-size: 40px;
+            animation: successFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes successFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.2);
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            button {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .success-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .success-content p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Main content card -->
+    <div class="container" id="mainContainer">
+        <h1>Hey Love 💕</h1>
+        <p class="message">
+            Every moment with you feels like magic ✨<br>
+            You make my heart smile in ways I never knew possible 🥰<br>
+            Your laugh is my favorite sound, and your happiness is my favorite view 🌸
+        </p>
+        <p class="question">Will you be my Valentine? 💖</p>
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💝</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+    </div>
+    
+    <!-- Success celebration screen -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-hearts" id="successHearts"></div>
+        <div class="success-content">
+            <h1>Yaaay! 🎉💕✨</h1>
+            <p>You just made me the happiest person alive! 😍</p>
+            <p>I love you so much! 💖💖💖</p>
+            <p>Forever and always, my Valentine 🌹</p>
+            <div style="font-size: 5rem; margin-top: 30px;">💑❤️🎊</div>
+        </div>
+    </div>
+
+    <script>
+        // Array of playful "No" button texts that cycle through
+        const noTexts = [
+            "No 🙈",
+            "Are you sure? 🥺",
+            "Think again 😳",
+            "Hey! Stop 😭",
+            "That hurts 💔",
+            "Impossible 😤",
+            "You love me 😌",
+            "Nice try 😈",
+            "Don't do this 🥹",
+            "Please? 🙏",
+            "Come on! 💕",
+            "Really? 😢",
+            "Nope! Try YES 💝"
+        ];
+        
+        let noIndex = 0;
+        
+        // Get button elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const successScreen = document.getElementById('successScreen');
+        
+        // Create continuous floating hearts in background
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+        
+        // Generate hearts continuously
+        setInterval(createFloatingHeart, 400);
+        
+        // YES button click - show celebration!
+        yesBtn.addEventListener('click', function() {
+            mainContainer.style.display = 'none';
+            successScreen.classList.add('active');
+            
+            // Create celebration hearts
+            createSuccessHearts();
+        });
+        
+        // NO button behavior - works on both desktop and mobile!
+        // For desktop: mouseenter
+        noBtn.addEventListener('mouseenter', function(e) {
+            e.preventDefault();
+            changeNoButton();
+        });
+        
+        // For mobile: touchstart (before click happens)
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            changeNoButton();
+        });
+        
+        // Prevent actual click on NO button
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            changeNoButton();
+        });
+        
+        // Function to change NO button text and move it
+        function changeNoButton() {
+            // Change button text
+            noIndex = (noIndex + 1) % noTexts.length;
+            noBtn.textContent = noTexts[noIndex];
+            
+            // Move button to random position within screen bounds
+            moveButtonRandomly();
+        }
+        
+        // Function to move NO button to random safe position
+        function moveButtonRandomly() {
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Button dimensions (approximate)
+            const buttonWidth = 150;
+            const buttonHeight = 60;
+            
+            // Calculate safe boundaries (keep button fully visible with padding)
+            const maxX = viewportWidth - buttonWidth - 40;
+            const maxY = viewportHeight - buttonHeight - 100;
+            
+            // Minimum positions to keep away from edges
+            const minX = 20;
+            const minY = 100;
+            
+            // Generate random position within safe bounds
+            const randomX = Math.random() * (maxX - minX) + minX;
+            const randomY = Math.random() * (maxY - minY) + minY;
+            
+            // Apply new position (fixed positioning relative to viewport)
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        
+        // Create success celebration hearts
+        function createSuccessHearts() {
+            const successHeartsContainer = document.getElementById('successHearts');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💘', '💞'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'success-heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    successHeartsContainer.appendChild(heart);
+                }, i * 100);
+            }
+        }
+        
+        // Initialize NO button position
+        window.addEventListener('load', function() {
+            moveButtonRandomly();
+        });
+    </script>
+</body>
+</html>
